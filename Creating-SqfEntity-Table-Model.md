@@ -4,7 +4,7 @@ add the sqfentity package to dependencies in pubscpec.yaml first.
       sqfentity: any
 
 
-# Create a new Table Model
+### Create a new Table Model
 
 First, create your dbmodel.dart file to define your model and import sqfentity.dart 
 
