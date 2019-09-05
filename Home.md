@@ -5,16 +5,6 @@
 
 ### How to use SqfEntity?
 
-1. abc
-1. bcd
-1. 2. eef
-1. 3. eev
-1. 3. 1. eevs
-3. eevs2
-2. eev2
-1. aac
-
-
 1) Creating Database Objects
 
    1.1 Creating Table Model
