@@ -5,9 +5,9 @@
 
 ### How to use SqfEntity?
 
-* abc
-*   dbd
-* eac
+1. abc
+  1. dbd
+1. eac
 
 1. Creating Database Objects
 
