@@ -5,32 +5,30 @@
 
 ### How to use SqfEntity?
 
-1. abc
-0.  1. dbd
-1. eac
 
-1. Creating Database Objects
 
- 1. Creating Table Model
+1) Creating Database Objects
 
- 1. Creating Sequence Model
+ 1.1 Creating Table Model
 
-1. Creating Database Model Class
+ 1.2 Creating Sequence Model
 
-1. Basic methods for CRUD operations
+2) Creating Database Model Class
 
-1. 1. **toSingle()**
+3) Basic methods for CRUD operations
 
-1. 1. **toList()**
+   3.1 **toSingle()**
 
-1. 1. **getById()**
+   3.2 **toList()**
 
-1. 1. **save()**
+   3.3 **getById()**
 
-1. 1. **delete()**
+   3.4 **save()**
 
-1. Object Relational Mapping
+   3.5 **delete()**
 
-5. Syncronize data from JSON (on the web)
+4) Object Relational Mapping
+
+5) Syncronize data from JSON (on the web)
 
 
