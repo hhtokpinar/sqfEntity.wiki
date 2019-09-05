@@ -1,15 +1,17 @@
+Define the sqfentity package to dependencies in pubscpec.yaml first.
+
     dependencies:
       sqfentity: any
 
 
-# Create a new Database Model
+# Create a new Table Model
 
 First, create your dbmodel.dart file to define your model and import sqfentity.dart 
 
     import 'package:sqfentity/sqfentity.dart';
 
 **STEP 1:** define your tables as shown in the example Classes below.
- For example, we have created 3 tables for category,product and todo that extended from "SqfEntityTable" as follows:
+ For example, we have created 2 tables for Category and Product that extended from "SqfEntityTable" as follows:
 
 
 *Table 1: Category*
