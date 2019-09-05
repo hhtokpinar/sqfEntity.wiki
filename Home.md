@@ -1,7 +1,7 @@
 # Welcome to the sqfEntity wiki!
 
 ## Table of Contents
-### What is SqfEntity ORM?
+### [What is SqfEntity ORM?](https://github.com/hhtokpinar/sqfEntity/wiki/What-is-SqfEntity-ORM)
 
 ### How to use SqfEntity?
 
