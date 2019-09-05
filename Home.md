@@ -7,9 +7,9 @@
 
 1. Creating Database Objects
 
-1. 1. Creating Table Model
+ 1. Creating Table Model
 
-1. 1. Creating Sequence Model
+ 1. Creating Sequence Model
 
 1. Creating Database Model Class
 
