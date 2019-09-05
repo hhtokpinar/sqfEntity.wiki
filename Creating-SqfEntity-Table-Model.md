@@ -1,4 +1,4 @@
-Define the sqfentity package to dependencies in pubscpec.yaml first.
+add the sqfentity package to dependencies in pubscpec.yaml first.
 
     dependencies:
       sqfentity: any
