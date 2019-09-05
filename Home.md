@@ -9,9 +9,9 @@
 
 1) Creating Database Objects
 
- 1.1 Creating Table Model
+   1.1 Creating Table Model
 
- 1.2 Creating Sequence Model
+   1.2 Creating Sequence Model
 
 2) Creating Database Model Class
 
