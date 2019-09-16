@@ -1,46 +1,49 @@
 add the sqfentity package to dependencies in pubscpec.yaml first.
 
     dependencies:
-      sqfentity: any
+      sqfentity: ^1.1.0
+      sqfentity_base: ^1.0.0
+
+    dev_dependencies:
+      build_runner: ^1.6.5
+      build_verify: ^1.1.0
+      sqfentity_gen: ^1.0.0
 
 
 ### Create a new Table Model
 
-First, create your dbmodel.dart file to define your model and import sqfentity.dart 
+First, create your **model.dart** file in **lib/model/** folder to define your model and import sqfentity and other necessary packages
 
+    import 'dart:convert';
+    import 'package:http/http.dart' as http;
+    import 'package:flutter/material.dart';
     import 'package:sqfentity/sqfentity.dart';
+    import 'package:sqfentity_base/sqfentity_base.dart';
 
-**STEP 1:** define your tables as shown in the example Classes below.
- For example, we have created 2 tables for Category and Product that extended from "SqfEntityTable" as follows:
+
+Write the following statement for the file to be created 
+
+    part 'model.g.dart';
+    
+
+**STEP 1:** Our model file is ready to use. Define your tables as shown in the example Classes below.
+ For example, we have created 3 tables constant for category, product and todo that instanced from "SqfEntityTable" as follows:
 
 
 *Table 1: Category*
 
-    class TableCategory extends SqfEntityTable {
-    TableCategory() {
-    // declare properties of EntityTable
-    tableName = "category";
-    modelName = null; // If the modelName (class name) is null then EntityBase uses TableName instead of modelName
-    primaryKeyName = "id";
-    primaryKeyType = PrimaryKeyType.integer_auto_incremental;
-    useSoftDeleting = true;
+    const tableCategory = SqfEntityTable(
+      tableName: 'category',
+      primaryKeyName: 'id',
+      primaryKeyType: PrimaryKeyType.integer_auto_incremental,
+      useSoftDeleting: true,
+      modelName: null,
+      fields: [
+        SqfEntityField('name', DbType.text),
+        SqfEntityField('isActive', DbType.bool, defaultValue: true),
+      ]
+    );
 
-    // declare fields
-    fields = [
-      SqfEntityField("name", DbType.text),
-      SqfEntityField("isActive", DbType.bool, defaultValue: "true")
-    ];
-
-    super.init();
-    }
-    static SqfEntityTable _instance;
-      static SqfEntityTable get getInstance {
-        if (_instance == null) {
-          _instance = TableCategory();
-        }
-        return _instance;
-      }
-    }
 
 If **useSoftDeleting** is true then, The builder engine creates a field named "isDeleted" on the table.
 When item was deleted then this field value is changed to "1"  (does not hard delete)
@@ -49,35 +52,26 @@ If the **modelName** (class name) is null then EntityBase uses TableName instead
 
 *Table 2: Product*
 
-    class TableProduct extends SqfEntityTable {
-    TableProduct() {
-    // declare properties of EntityTable
-    tableName = "product";
-    primaryKeyName = "id";
-    primaryKeyType = PrimaryKeyType.integer_auto_incremental;
-    useSoftDeleting = true;
-    // when useSoftDeleting is true, creates a field named "isDeleted" on the table, 
-    // and set to "1" this field when item deleted (does not hard delete)
+    const tableProduct = SqfEntityTable(
+      tableName: 'product',
+      primaryKeyName: 'id',
+      primaryKeyType: PrimaryKeyType.integer_auto_incremental,
+      useSoftDeleting: true,
+      fields: [
+        SqfEntityField('name', DbType.text),
+        SqfEntityField('description', DbType.text),
+        SqfEntityField('price', DbType.real, defaultValue: 0),
+        SqfEntityField('isActive', DbType.bool, defaultValue: true),
+        SqfEntityFieldRelationship(
+            parentTable: tableCategory,
+            deleteRule: DeleteRule.CASCADE,
+            defaultValue: '0'), // Relationship column for CategoryId of Product
+        SqfEntityField('rownum', DbType.integer,
+            sequencedBy:
+                seqIdentity /*Example of linking a column to a sequence */),
+        SqfEntityField('imageUrl', DbType.text)
+    ]);
 
-    // declare fields
-    fields = [
-      SqfEntityField("name", DbType.text),
-      SqfEntityField("description", DbType.text),
-      SqfEntityField("price", DbType.real, defaultValue: "0"),
-      SqfEntityField("isActive", DbType.bool, defaultValue: "true"),
-      SqfEntityFieldRelationship(TableCategory.getInstance, DeleteRule.CASCADE,
-          defaultValue: "0"), // Relationship column for CategoryId of Product
-      SqfEntityField("rownum", DbType.integer, defaultValue: "0", sequencedBy: SequenceIdentity() /* Example of linking a column to a sequence */),
-    ];
-    super.init();
-    }
-    static SqfEntityTable _instance;
-    static SqfEntityTable get getInstance {
-    if (_instance == null) {
-      _instance = TableProduct();
-    }
-    return _instance;
-    }}
 
 If this table (Product) is the child of a parent table (Category), you must declare the SqfEntityFieldRelationship column into fields for Object Relational Mapping.
 You can choose one of the following for DeleteRule: **CASCADE, NO ACTION, SET NULL, SET DEFAULT VALUE**
