@@ -3,7 +3,7 @@
 ![Sqf Entity ORM Preview](https://raw.githubusercontent.com/hhtokpinar/sqfEntity/master/assets/img/SqfEntity_ORM.gif) 
 
 # Leave the job to SqfEntitiy for:
- - CRUD operations (Create, Read, Update, Delete with soft deleting and recover)
+ - CRUD operations (Create, Read, Update, Delete with the Soft deleting and Recover)
  - Adding new Tables
  - Adding Columns an existing Tables with default values
  - Adding Sequence, Link sequence to Column for autoincremental columns
