@@ -29,7 +29,7 @@ Write the following statement for the file to be created
     
 
 **STEP 1:** Our model file is ready to use. Define your tables as shown in the example Classes below.
- For example, we have created 3 tables constant for category, product and todo that instanced from "SqfEntityTable" as follows:
+ For example, we have created 3 tables constant for category, product, and todo that instanced from "SqfEntityTable" as follows:
 
 
 *Table 1: Category*
@@ -48,7 +48,7 @@ Write the following statement for the file to be created
 
 
 If **useSoftDeleting** is true then, The builder engine creates a field named "isDeleted" on the table.
-When item was deleted then this field value is changed to "1"  (does not hard delete)
+When an item was deleted then this field value is changed to "1"  (does not hard delete)
 in this case, it is possible to recover a deleted item using the recover() method.
 If the **modelName** (class name) is null then EntityBase uses TableName instead of modelName
 
@@ -78,3 +78,6 @@ If the **modelName** (class name) is null then EntityBase uses TableName instead
 If this table (Product) is the child of a parent table (Category), you must declare the SqfEntityFieldRelationship column into fields for Object Relational Mapping.
 You can choose one of the following for DeleteRule: **CASCADE, NO ACTION, SET NULL, SET DEFAULT VALUE**
 For more information about the rules [Click here](https://www.mssqltips.com/sqlservertip/2365/sql-server-foreign-key-update-and-delete-rules/)
+
+## Relationships
+For more information about the Relationships [click here](https://github.com/hhtokpinar/sqfEntity/wiki/Relationships)
