@@ -25,7 +25,7 @@
 
    3.5 **delete()**
 
-4) Object Relational Mapping
+4) [RELATIONSHIPS (Object Relational Mapping)](https://github.com/hhtokpinar/sqfEntity/wiki/Relationships)
 
 5) Syncronize data from JSON (on the web)
 
