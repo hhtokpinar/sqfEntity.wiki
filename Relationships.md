@@ -45,7 +45,7 @@ const tableProductProperties = SqfEntityTable(
 ```
 
 
-You can add a relationship column in your table model with the following 3 type
+**You can add a relationship column in your table model with the following 3 types**
 
 ## 1- How to define a one-to-one relationship?
 
@@ -53,7 +53,7 @@ add a SqfEntityFieldRelationship column in tableProductProperties model with Rel
 
 SqfEntityFieldRelationship(parentTable: **tableProduct**, deleteRule: DeleteRule.CASCADE, isPrimaryKeyField: true, relationType: **RelationType.ONE_TO_ONE**)
 
-finally your tableProductProperties must be like below:
+finally, your tableProductProperties should be as follows:
 
 ```
 const tableProductProperties = SqfEntityTable(
@@ -65,9 +65,27 @@ const tableProductProperties = SqfEntityTable(
     ]);
 ```
 
+Now you can get or set the value of the property as follows:
+
+```
+final product = await Product().getById(1);
+product.product_property.title = 'Test title 1';
+product.save();
+```
+
+
+
 ## 2- How to define a one-to-many relationship?
 
-// Define the 'tableProduct' constant as SqfEntityTable for the product table
+
+add a SqfEntityFieldRelationship column in tableProduct model with RelationType.ONE_TO_MANY and its parentTable must be tableCategory like below: 
+
+SqfEntityFieldRelationship(parentTable: **tableCategory**, deleteRule: DeleteRule.CASCADE, relationType: **RelationType.ONE_TO_MANY**)
+
+Finally, your tableProduct should be as follows:
+
+```
+
 const tableProduct = SqfEntityTable(
     tableName: 'product',
     primaryKeyName: 'productId',
@@ -79,25 +97,60 @@ const tableProduct = SqfEntityTable(
       SqfEntityField('price', DbType.real, defaultValue: 0),
       SqfEntityField('isActive', DbType.bool, defaultValue: true),
 
-      /// Relationship column for CategoryId of Product
+      /// Add Relationship column for CategoryId of Product
       SqfEntityFieldRelationship(
           parentTable: tableCategory,
           fieldName: 'categoryId',
           deleteRule: DeleteRule.CASCADE,
-          defaultValue: 0,
-          //isPrimaryKeyField: true,
-          formDropDownTextField:
-              'name' // displayText of dropdownList for category. 'name' => a text field from the category table
           ),
     ],
     );
+```
 
+Now you can access easily the related parent or child entities of Product or Category table like this:
+
+OPTION 1: LAZY LOADING
+
+```
+// get any product
+final product = await Product().getById(3);
+
+// get category of the product above:
+final category = await product.getCategory();
+    
+// get all products of the category above:
+final products = await category.getProducts().toList();
+
+// get top 5 products of the category above:
+final products = await category.getProducts().top(5).toList();
+
+// get top 5 products of the category above and order by name:
+final products = await category.getProducts().top(5).orderBy('name').toList();
+```
+
+It is possible to reproduce samples as seen
+
+OPTION 2: PRELOADING
+
+```
+// get any product
+final product = await Product().getById(3, preload: true, loadParents: true);
+
+// get category of the product above:
+final category = product.plCategory;
+    
+// get any category:
+final category = Category().getById(1, preload: true);
+
+// get products of the category above:
+final products = category.plProducts;
+```
 
 
 ## 3- How to define a many-to-many relationship?
 
 
- In Chinook.db there are two tables named Playlist and Track which are related with many to many relations as you can see the figure above.
+ In Chinook.db there are two tables named Playlist and Track which are related to many-to-many relations as you can see the figure above.
 
    And there is a table called PlaylistTrack which is saved ids of those related records here.
    Now, you can define **SqfEntityFieldRelationship** column in one of these tables, like this:
