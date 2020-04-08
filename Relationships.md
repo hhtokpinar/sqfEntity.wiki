@@ -19,10 +19,7 @@ const tableCategory = SqfEntityTable(
   fields: [
     SqfEntityField('name', DbType.text, formIsRequired: true),
     SqfEntityField('isActive', DbType.bool, defaultValue: true)
-   ]
-  );
-
-
+   ]);
 
 // Define the 'tableProduct' constant as SqfEntityTable for the product table
 const tableProduct = SqfEntityTable(
@@ -52,15 +49,20 @@ You can add a relationship column in your table model with the following 3 type
 
 ## 1- How to define a one-to-one relationship?
 
+add a SqfEntityFieldRelationship column in tableProductProperties model with RelationType.ONE_TO_ONE and its parentTable must be tableProduct like below: 
+
+SqfEntityFieldRelationship(parentTable: **tableProduct**, deleteRule: DeleteRule.CASCADE, isPrimaryKeyField: true, relationType: **RelationType.ONE_TO_ONE**)
+
+finally your tableProductProperties must be like below:
+
+```
 const tableProductProperties = SqfEntityTable(
     tableName: 'product_properties',
-    // now you do not need to set primaryKeyName If you set RelationshipField as primarykeyfield
-
-    // declare fields
     fields: [
       SqfEntityField('title', DbType.text),
       SqfEntityFieldRelationship(parentTable: tableProduct, deleteRule: DeleteRule.CASCADE, isPrimaryKeyField: true, relationType: RelationType.ONE_TO_ONE),
     ]);
+```
 
 ## 2- How to define a one-to-many relationship?
 
