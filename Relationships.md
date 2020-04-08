@@ -60,7 +60,8 @@ const tableProductProperties = SqfEntityTable(
     tableName: 'product_properties',
     fields: [
       SqfEntityField('title', DbType.text),
-      SqfEntityFieldRelationship(parentTable: tableProduct, deleteRule: DeleteRule.CASCADE, isPrimaryKeyField: true, relationType: RelationType.ONE_TO_ONE),
+      SqfEntityFieldRelationship(parentTable: tableProduct, deleteRule: DeleteRule.CASCADE, 
+                                 isPrimaryKeyField: true, relationType: RelationType.ONE_TO_ONE),
     ]);
 ```
 
