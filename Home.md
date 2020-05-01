@@ -27,6 +27,8 @@
 
 4) [RELATIONSHIPS (Object Relational Mapping)](https://github.com/hhtokpinar/sqfEntity/wiki/Relationships)
 
-5) Syncronize data from JSON (on the web)
+5) [SQLite Constraints & Index Support](https://github.com/hhtokpinar/sqfEntity/wiki/SQLite---Constraints-&-Index-Support)
+
+6) Syncronize data from JSON (on the web)
 
 
