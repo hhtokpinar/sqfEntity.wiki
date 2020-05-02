@@ -29,6 +29,6 @@
 
 5) [SQLite Constraints & Index Support](https://github.com/hhtokpinar/sqfEntity/wiki/SQLite---Constraints-&-Index-Support)
 
-6) Syncronize data from JSON (on the web)
+6) [Syncronize data from JSON (on the web)](https://github.com/hhtokpinar/sqfEntity/wiki/Syncronize-data-from-the-web)
 
 
