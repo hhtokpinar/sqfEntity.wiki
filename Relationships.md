@@ -166,8 +166,9 @@ final products = category.plProducts;
 ```
 
  
-Note:   
- **manyToManyTableName** parameter is optional. It's the name of the table in which interrelated records will be saved.  SqfEntity will name it if you don't set this parameter
+Notes:   
+1. **manyToManyTableName** parameter is optional. It's the name of the table in which interrelated records will be saved.  SqfEntity will name it if you don't set this parameter.
+2. You can define that column in any table referenced to each other.
 
 After generate the models you can list related records like this:
 
@@ -198,4 +199,52 @@ final tracks = playlist.plTracks;
 ```
       final track = await Track().getById(1, preload:true);
       final playlists = track.plPlaylists;
+```
+
+## 4- How to define a one-to-many-viceversa relationship?
+
+If you want to define one-to-many relationship columns from table A to table B and one-to-many relationships from table B to table A, Flutter does not allow you to define two tables that refer to each other. So, in these cases you can define one-to-many-viceversa columns like below:
+
+```
+const table1 = SqfEntityTable(
+  tableName: 'table1',
+  primaryKeyName: 'id',
+  fields: [
+      SqfEntityField('name', DbType.text),
+    // ... OTHER FIELDS
+  ]
+);
+
+const table2 = SqfEntityTable(
+  tableName: 'table2',
+  primaryKeyName: 'id',
+  fields: [
+      SqfEntityField('name', DbType.text),
+      SqfEntityFieldRelationship(parentTable: table1, deleteRule: DeleteRule.NO_ACTION, relationType: RelationType.ONE_TO_MANY_VICEVERSA)
+    // ... OTHER FIELDS
+  ]
+);
+
+```
+Note: you can define that column in any table referenced to each other.
+
+After generating models, you can access two methods that get SubItems and ParentItems like below:
+
+_Sample for table1:_
+
+```
+final table1 = Table1();
+final subrecords = await table1.getTable2s();
+final parentrecord = await table1.getTable2();
+
+```
+**Please notice that a method name that gets sub-records has named plural (ends with "s")**
+
+_Sample for table2:_
+
+```
+final table2 = Table2();
+final subrecords = await table2.getTable1s();
+final parentrecord = await table2.getTable1();
+
 ```
