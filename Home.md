@@ -26,10 +26,15 @@
    3.5 **delete()**
 
 4) [RELATIONSHIPS (Object Relational Mapping)](https://github.com/hhtokpinar/sqfEntity/wiki/Relationships)
+
    4.1 [ONE-TO-ONE](https://github.com/hhtokpinar/sqfEntity/wiki/Relationships#1--how-to-define-a-one-to-one-relationship)
+
    4.2 [ONE-TO-MANY](https://github.com/hhtokpinar/sqfEntity/wiki/Relationships#2--how-to-define-a-one-to-many-relationship)
+
    4.3 [MANY TO MANY](https://github.com/hhtokpinar/sqfEntity/wiki/Relationships#2--how-to-define-a-one-to-many-relationship)
+
    4.4 ONE-TO-MANY-VICEVERSA
+
 
 5) [SQLite Constraints & Index Support](https://github.com/hhtokpinar/sqfEntity/wiki/SQLite---Constraints-&-Index-Support)
 
