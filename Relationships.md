@@ -127,6 +127,7 @@ final products = await category.getProducts().top(5).toList();
 // get top 5 products of the category above and order by name:
 final products = await category.getProducts().top(5).orderBy('name').toList();
 ```
+Note: Please notice that a method name that gets sub-records has named plural (ends with "s")
 
 It is possible to reproduce samples as seen
 
